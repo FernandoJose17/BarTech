@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>BarTech - Cliente</title>
+</head>
+<body>
+
+<h1>Menú BarTech</h1>
+
+<ul>
+    <li>
+        Cerveza $40
+        <button onclick="agregarPedido('Cerveza', 40)">Agregar</button>
+    </li>
+    <li>
+        Refresco $30
+        <button onclick="agregarPedido('Refresco', 30)">Agregar</button>
+    </li>
+</ul>
+
+<h2>Pedido</h2>
+<ul id="pedido"></ul>
+
+<button onclick="enviarPedido()">Enviar pedido</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
