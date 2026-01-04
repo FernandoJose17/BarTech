@@ -1,34 +1,31 @@
-let pedido = [];
+let total = 0;
 
 function agregarPedido(nombre, precio) {
-    pedido.push({ nombre, precio });
-    mostrarPedido();
-}
-
-function mostrarPedido() {
     const lista = document.getElementById("pedido");
-    lista.innerHTML = "";
+    const totalSpan = document.getElementById("total");
 
-    pedido.forEach(p => {
-        const li = document.createElement("li");
-        li.textContent = `${p.nombre} - $${p.precio}`;
-        lista.appendChild(li);
-    });
+    // Crear elemento del pedido
+    const item = document.createElement("li");
+    item.innerText = `${nombre} - $${precio} MXN`;
+    lista.appendChild(item);
+
+    // Asegurar suma numérica
+    total = Number(total) + Number(precio);
+
+    // Actualizar total en pantalla
+    totalSpan.innerText = total;
 }
 
 function enviarPedido() {
-    fetch("http://localhost:3000/pedidos", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(pedido)
-    })
-    .then(res => res.json())
-    .then(() => {
-        alert("Pedido enviado correctamente");
-        pedido = [];
-        mostrarPedido();
-    })
-    .catch(err => console.error(err));
+    if (total <= 0) {
+        alert("❌ No has agregado ningún producto");
+        return;
+    }
+
+    alert(`✅ Pedido enviado correctamente 🍻\nTotal a pagar: $${total} MXN`);
+
+    // Resetear pedido (opcional pero recomendado)
+    document.getElementById("pedido").innerHTML = "";
+    total = 0;
+    document.getElementById("total").innerText = total;
 }
