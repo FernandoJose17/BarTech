@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarTech | Salida</title>
+<link rel="stylesheet" href="css/salida.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>🚪 BarTech - Salida</h1>
+  <p>Introduce el código generado para validar salida</p>
+</header>
+
+<main class="main-container">
+  <!-- Sección de código -->
+  <div class="qr-section">
+    <label for="codigo-salida">Código de salida</label>
+    <input type="text" id="codigo-salida" placeholder="Ej: bar15373tech">
+    <button onclick="validarSalida()">Validar</button>
+  </div>
+
+  <!-- Detalle del pedido -->
+  <section class="pedido-detalle">
+    <h2>🧾 Detalle del Pedido</h2>
+    <ul id="detalle-pedido"></ul>
+
+    <div class="info-pedido">
+      <p>Total: $<span id="total">0</span> MXN</p>
+      <p>Método de pago: <span id="metodo-pago">-</span></p>
+      <p class="estado" id="estado-pago">Estado: Pendiente</p>
+    </div>
+
+    <button class="btn-salida" id="btn-salida" disabled onclick="autorizarSalida()">
+      Permitir Salida
+    </button>
+  </section>
+</main>
+
+<script src="js/salida.js"></script>
+</body>
+</html>

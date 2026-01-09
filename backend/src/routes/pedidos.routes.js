@@ -1,9 +1,18 @@
 import { Router } from 'express';
-import { createPedido, getPedidos } from '../controllers/pedidos.controller.js';
+import { 
+    getPedidos, 
+    createPedido, 
+    getPedidoById, 
+    cerrarCuentaMesa, 
+    getBebidasConFiltro 
+} from '../controllers/pedidos.controller.js';
 
 const router = Router();
 
 router.get('/', getPedidos);
-router.post('/', createPedido);
+router.get('/bebidas', getBebidasConFiltro);
+router.get('/:id', getPedidoById);
+router.post('/crear', createPedido);
+router.post('/cerrar-cuenta', cerrarCuentaMesa);
 
 export default router;

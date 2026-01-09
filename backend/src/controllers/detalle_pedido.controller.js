@@ -19,10 +19,10 @@ export const createDetallePedido = async (req, res) => {
       .input('id_bebida', sql.Int, id_bebida)
       .input('cantidad', sql.Int, cantidad)
       .input('subtotal', sql.Decimal(10,2), subtotal)
-      .query(`INSERT INTO detalle_pedido (id_pedido, id_bebida, cantidad, subtotal)
-              VALUES (@id_pedido, @id_bebida, @cantidad, @subtotal)`);
+      .query('INSERT INTO detalle_pedido (id_pedido, id_bebida, cantidad, subtotal) VALUES (@id_pedido, @id_bebida, @cantidad, @subtotal)');
     res.status(201).json({ mensaje: 'Detalle de pedido creado' });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 };
+  

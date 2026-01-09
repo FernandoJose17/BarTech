@@ -1,12 +1,10 @@
 import { Router } from 'express';
-import { getPagos, createPago } from '../controllers/pagos.controller.js';
+import { getPagos, validarToken, crearPreferenciaMP } from '../controllers/pagos.controller.js';
 
 const router = Router();
 
-// Listar todos los pagos
 router.get('/', getPagos);
-
-// Crear un nuevo pago
-router.post('/', createPago);
+router.get('/validar/:token', validarToken);
+router.post('/crear-preferencia', crearPreferenciaMP); // Agregamos esta
 
 export default router;

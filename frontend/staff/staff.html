@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">cd 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarTech | Staff</title>
+    <link rel="stylesheet" href="css/staff.css">
+</head>
+<body>
+    <header class="header">
+        <h1>🍻 BarTech - Staff</h1>
+        <p>Pedidos en tiempo real</p>
+    </header>
+
+    <main class="main-container">
+        <section>
+            <h2>📋 Pedidos Actuales</h2>
+            <div id="pedidos-container" class="pedidos-grid"></div>
+        </section>
+    </main>
+
+    <div id="modal-sandbox" class="sandbox-overlay" style="display:none;">
+        <div class="terminal-container">
+            <div class="terminal-screen">
+                <h2 id="status-banco">🏦 BARTECH BANK</h2>
+                <div id="loader-banco" class="spinner"></div>
+                <p id="msg-banco">ESPERANDO TARJETA...</p>
+            </div>
+            <div class="terminal-keypad">
+                <span>1</span><span>2</span><span>3</span>
+                <span>4</span><span>5</span><span>6</span>
+                <span>7</span><span>8</span><span>9</span>
+                <div class="chip-reader">💳 LECTOR DE CHIP ACTIVO</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/staff.js"></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
-import { Router } from 'express';
-import { getQrSalidas, createQrSalida } from '../controllers/qr_salidas.controller.js';
+    import { Router } from 'express';
+    import { getQrSalidas, createQrSalida } from '../controllers/qr_salidas.controller.js';
 
-const router = Router();
+    const router = Router();
 
-// Listar todos los QR
-router.get('/', getQrSalidas);
+    // Listar todos los QR
+    router.get('/', getQrSalidas);
 
-// Crear un nuevo QR
-router.post('/', createQrSalida);
+    // Crear un nuevo QR
+    router.post('/', createQrSalida);
 
-export default router;
+    export default router;

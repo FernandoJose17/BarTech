@@ -1,145 +1,85 @@
-INDEX:       <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>BarTech | Menú</title>
- <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarTech | Cliente</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header>
+<header class="header">
     <h1>🍻 BarTech</h1>
     <p>Menú digital • Selecciona tus productos</p>
 </header>
 
-<!-- PEDIDO FLOTANTE -->
-<aside class="pedido">
-    <h2>🧾 Pedido</h2>
-    <ul id="pedido"></ul>
-    <hr>
-    <h3>Total: $<span id="total">0</span> MXN</h3>
-    <button class="enviar" onclick="enviarPedido()">Enviar pedido</button>
-</aside>
+<main class="main-container">
+    
+    <div class="user-config">
+    <div class="option">
+        <label for="nombre-cliente">👤 Tu nombre</label>
+        <input type="text" id="nombre-cliente" placeholder="Escribe tu nombre">
+    </div>
 
-<main>
+    <div class="option">
+        <label for="filtro-categoria">📂 Categoría</label>
+        <select id="filtro-categoria">
+            <option value="0">Todas las categorías</option>
+            <option value="1">Alcohol</option>
+            <option value="2">Cervezas</option>
+            <option value="3">Cocteles</option>
+            <option value="4">Shots</option>
+            <option value="5">Refrescos</option>
+            <option value="6">Jugos</option>
+            <option value="10">Agua</option>
+        </select>
+    </div>
 
-    <!-- CERVEZAS -->
-    <section>
-        <h2>🍺 Cervezas</h2>
-        <div class="menu-grid">
-            <div class="card">
-                <h3>Corona</h3>
-                <p>Botella 355 ml</p>
-                <span>$45 MXN</span>
-                <button onclick="agregarPedido('Corona 355 ml',45)">Agregar</button>
-            </div>
+    <div class="option">
+        <label for="mesa">🪑 Selecciona tu mesa</label>
+        <select id="mesa"></select>
+    </div>
+</div>
 
-            <div class="card">
-                <h3>Victoria</h3>
-                <p>Botella 355 ml</p>
-                <span>$40 MXN</span>
-                <button onclick="agregarPedido('Victoria 355 ml',40)">Agregar</button>
-            </div>
-
-            <div class="card">
-                <h3>Caguama Victoria</h3>
-                <p>940 ml</p>
-                <span>$90 MXN</span>
-                <button onclick="agregarPedido('Caguama Victoria 940 ml',90)">Agregar</button>
-            </div>
-
-            <div class="card">
-                <h3>Caguama Indio</h3>
-                <p>940 ml</p>
-                <span>$95 MXN</span>
-                <button onclick="agregarPedido('Caguama Indio 940 ml',95)">Agregar</button>
-            </div>
-        </div>
+    <section class="menu-section">
+        <h2>🍺 Menú de Bebidas</h2>
+        <div id="menu-bebidas" class="menu-grid"></div>
     </section>
 
-    <!-- MICHELADAS -->
-    <section>
-        <h2>🍹 Micheladas</h2>
-        <div class="menu-grid">
-            <div class="card">
-                <h3>Michelada Clásica</h3>
-                <p>1 L</p>
-                <span>$80 MXN</span>
-                <button onclick="agregarPedido('Michelada clásica 1 L',80)">Agregar</button>
+    <aside class="pedido-panel">
+        <div class="carrito-actual">
+            <h2>🛒 Nuevo Pedido</h2>
+            <ul id="pedido"></ul>
+            <div class="total">
+                <span>Total Selección:</span>
+                <span>$<span id="total">0</span> MXN</span>
             </div>
-
-            <div class="card">
-                <h3>Michelada Cubana</h3>
-                <p>Con clamato • 1 L</p>
-                <span>$95 MXN</span>
-                <button onclick="agregarPedido('Michelada cubana 1 L',95)">Agregar</button>
-            </div>
-
-            <div class="card">
-                <h3>Michelada Mango</h3>
-                <p>Preparada • 1 L</p>
-                <span>$100 MXN</span>
-                <button onclick="agregarPedido('Michelada mango 1 L',100)">Agregar</button>
-            </div>
+            <button class="btn-enviar" onclick="enviarPedido()">🚀 Confirmar y Pedir</button>
         </div>
-    </section>
 
-    <!-- COCTELES -->
-    <section>
-        <h2>🍸 Cocteles</h2>
-        <div class="menu-grid">
-            <div class="card">
-                <h3>Mojito</h3>
-                <p>450 ml</p>
-                <span>$120 MXN</span>
-                <button onclick="agregarPedido('Mojito 450 ml',120)">Agregar</button>
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #444;">
+
+        <section class="cuenta-cliente">
+            <h2>📊 Tu Cuenta Acumulada</h2>
+            <div class="table-container">
+                <table style="width:100%; text-align:left; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #444;">
+                            <th>Producto</th>
+                            <th>Cant.</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historial-consumos"></tbody>
+                </table>
             </div>
-
-            <div class="card">
-                <h3>Pitufo</h3>
-                <p>450 ml</p>
-                <span>$130 MXN</span>
-                <button onclick="agregarPedido('Pitufo 450 ml',130)">Agregar</button>
+            <div class="total-acumulado">
+                <p><strong>Total a pagar: $<span id="total-cuenta-acumulada">0.00</span></strong></p>
             </div>
-
-            <div class="card">
-                <h3>Piña Colada</h3>
-                <p>450 ml</p>
-                <span>$140 MXN</span>
-                <button onclick="agregarPedido('Piña colada 450 ml',140)">Agregar</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- COMIDA -->
-    <section>
-        <h2>🍟 Botanas</h2>
-        <div class="menu-grid">
-            <div class="card">
-                <h3>Papas a la francesa</h3>
-                <p>Orden grande</p>
-                <span>$70 MXN</span>
-                <button onclick="agregarPedido('Papas francesas',70)">Agregar</button>
-            </div>
-
-            <div class="card">
-                <h3>Alitas</h3>
-                <p>10 piezas</p>
-                <span>$150 MXN</span>
-                <button onclick="agregarPedido('Alitas 10 pzas',150)">Agregar</button>
-            </div>
-
-            <div class="card">
-                <h3>Nachos con queso</h3>
-                <p>Orden completa</p>
-                <span>$85 MXN</span>
-                <button onclick="agregarPedido('Nachos con queso',85)">Agregar</button>
-            </div>
-        </div>
-    </section>
-
+        </section>
+    </aside>
 </main>
 
-<script src="app.js"></script>
+<script src="js/appp.js"></script>
 </body>
 </html>

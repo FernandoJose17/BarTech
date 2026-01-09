@@ -4,4 +4,5 @@ import { getCategorias, createCategoria } from '../controllers/categorias.contro
 const router = Router();
 router.get('/', getCategorias);
 router.post('/', createCategoria);
+
 export default router;

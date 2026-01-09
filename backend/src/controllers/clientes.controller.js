@@ -12,20 +12,13 @@ export const getClientes = async (req, res) => {
 
 export const createCliente = async (req, res) => {
   const { nombre, telefono } = req.body;
-
   try {
     const pool = await getConnection();
     await pool.request()
       .input('nombre', sql.NVarChar, nombre)
       .input('telefono', sql.NVarChar, telefono)
-      .query(`
-        INSERT INTO clientes (nombre, telefono)
-        VALUES (@nombre, @telefono)
-      `);
-
-    res.status(201).json({
-      mensaje: 'Cliente registrado correctamente'
-    });
+      .query('INSERT INTO clientes (nombre, telefono) VALUES (@nombre, @telefono)');
+    res.status(201).json({ mensaje: 'Cliente registrado correctamente' });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
